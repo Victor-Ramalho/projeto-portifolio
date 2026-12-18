@@ -16,11 +16,14 @@ function temaEscuro(tipo) {
   }
 }
 
-botao.addEventListener('click', () => {
+botao.addEventListener('click', (e) => {
+  e.preventDefault(); // impede que o navegador adicione "#" na URL e pule para o topo
   const isescuro = body.classList.toggle('escuro');
   temaEscuro(isescuro);
   localStorage.setItem('tema', isescuro ? 'escuro' : 'claro');
 });
+
+
 
 // Scroll suave para links de navegação
 const navLinks = document.querySelectorAll('#menu ul a.link');
